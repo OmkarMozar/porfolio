@@ -1,57 +1,16 @@
-'use client'
+const principles = [
+  { number: '01', title: 'Systems thinking', text: 'I start with the constraints—throughput, reliability, cost, and the people who operate the system.' },
+  { number: '02', title: 'Useful AI', text: 'I focus on AI that fits into real workflows: grounded tools, reusable agents, and observable outcomes.' },
+  { number: '03', title: 'Measured impact', text: 'I care about what changes after launch: faster execution, lower operating costs, and better customer outcomes.' },
+]
 
-import { motion } from 'framer-motion'
-import { SiSnowflake } from 'react-icons/si'
-
-const About = () => {
+export default function About() {
   return (
-    <section id="about" className="py-16 bg-gray-800">
-      <div className="container mx-auto px-4">
-        <motion.h2
-          className="text-3xl md:text-4xl font-bold text-center mb-8 text-blue-400"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          About Me
-        </motion.h2>
-        <motion.div
-          className="text-lg text-gray-300 max-w-3xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          <p className="mb-4">
-            I'm a highly skilled software engineer with expertise in designing and optimizing scalable systems. 
-            Proficient in Java, Python, Snowflake, and cloud platforms like AWS and GCP, I have consistently 
-            delivered impactful solutions that enhance performance and efficiency.
-          </p>
-          <p className="mb-4">
-            My work includes modernizing legacy applications, building real-time data pipelines, and leading 
-            performance improvements. With a strong foundation in Agile practices, I excel in collaborative 
-            environments to achieve business goals effectively.
-          </p>
-          <motion.div 
-            className="mt-8 bg-blue-600 rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow duration-300"
-            whileHover={{ scale: 1.05 }}
-            transition={{ type: "spring", stiffness: 300 }}
-          >
-            <a 
-              href="https://snowflakeconcepts.hashnode.dev/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="flex items-center justify-center text-white hover:text-blue-200 transition-colors"
-            >
-              <SiSnowflake className="mr-2" size={24} />
-              <span className="text-xl font-semibold">Explore My Snowflake Concepts Blog</span>
-            </a>
-          </motion.div>
-        </motion.div>
+    <section id="about" className="scroll-mt-24 border-y border-white/[0.07] bg-[#0e100e] px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+        <div><p className="section-kicker">About / 00</p><h2 className="section-title">Engineering<br />with intent.</h2><p className="mt-7 max-w-md text-base leading-7 text-zinc-400">I’m Omkar, a Pune-based software engineer with 9+ years building distributed systems, multi-tenant SaaS, data platforms, and production AI. I enjoy taking complicated technical challenges and making them simpler, faster, and more useful.</p><p className="mt-5 max-w-md text-base leading-7 text-zinc-400">My approach is grounded in backend engineering and system design—and shaped by curiosity, collaboration, and a relentless focus on quality.</p><a className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-lime-200 underline decoration-lime-300/30 underline-offset-4 transition hover:decoration-lime-300" href="https://snowflakeconcepts.hashnode.dev/" target="_blank" rel="noreferrer">Read my Snowflake notes <span aria-hidden="true">↗</span></a></div>
+        <div className="border-t border-white/10">{principles.map((item) => <article className="grid grid-cols-[48px_1fr] gap-4 border-b border-white/10 py-7 sm:grid-cols-[64px_1fr] sm:gap-6" key={item.number}><span className="font-mono text-xs text-lime-300">{item.number}</span><div><h3 className="text-lg font-medium text-white">{item.title}</h3><p className="mt-2 max-w-xl text-sm leading-6 text-zinc-400">{item.text}</p></div></article>)}<article className="grid grid-cols-[48px_1fr] gap-4 py-7 sm:grid-cols-[64px_1fr] sm:gap-6"><span className="font-mono text-xs text-lime-300">EDU</span><div><h3 className="text-lg font-medium text-white">B.E. Computer Engineering</h3><p className="mt-2 text-sm leading-6 text-zinc-400">Vishwakarma Institute of Information Technology · 2013–2017</p></div></article></div>
       </div>
     </section>
   )
 }
-
-export default About

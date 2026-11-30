@@ -1,78 +1,13 @@
-'use client'
+import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
 
-import { motion } from 'framer-motion'
-import { FaLinkedin, FaGithub, FaTwitter, FaFileAlt } from 'react-icons/fa'
-
-const Contact = () => {
+export default function Contact() {
   return (
-    <section id="contact" className="py-16 bg-gray-800">
-      <div className="container mx-auto px-4">
-        <motion.h2
-          className="text-3xl md:text-4xl font-bold text-center mb-8 text-blue-400"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          Contact Me
-        </motion.h2>
-        <motion.div
-          className="max-w-lg mx-auto bg-gray-700 rounded-lg p-8 shadow-md text-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          <p className="mb-4">
-            <strong>Email:</strong>{' '}
-            <a href="mailto:omkarmozar29@gmail.com" className="text-blue-400 hover:underline">
-              omkarmozar29@gmail.com
-            </a>
-          </p>
-          <p className="mb-4">
-            <strong>Phone:</strong> +91 8668918283
-          </p>
-          <p className="mb-4">
-            <strong>Location:</strong> Pune, Maharashtra, India
-          </p>
-          <div className="flex justify-center space-x-4 mt-6">
-            <a
-              href="https://www.linkedin.com/in/omkar-mozar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors"
-            >
-              <FaLinkedin size={24} />
-            </a>
-            <a
-              href="https://github.com/OmkarMozar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors"
-            >
-              <FaGithub size={24} />
-            </a>
-            <a
-              href="https://x.com/GenAiEnthu29"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors"
-            >
-              <FaTwitter size={24} />
-            </a>
-            <a
-              href="https://drive.google.com/file/d/1vqEzUvbVzHqWvKpzYgmPeyo0djyW8TIF/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors"
-            >
-              <FaFileAlt size={24} />
-            </a>
-          </div>
-        </motion.div>
+    <section id="contact" className="scroll-mt-24 px-6 pb-24 pt-12 sm:px-10 lg:px-16 lg:pb-32">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#111410] p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 size-96 rounded-full bg-lime-300/[0.07] blur-3xl" />
+        <div className="relative grid gap-10 md:grid-cols-[1fr_auto] md:items-end"><div><p className="section-kicker">Next / Let’s talk</p><h2 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-6xl">Good systems start with a good conversation.</h2><p className="mt-6 max-w-xl text-base leading-7 text-zinc-400">If you’re solving an interesting systems problem or building practical AI products, I’d be glad to hear about it.</p></div><a className="inline-flex w-fit items-center gap-3 rounded-full bg-lime-300 px-6 py-4 font-semibold text-zinc-950 transition hover:bg-lime-200" href="mailto:omimozar@gmail.com">Say hello <ArrowUpRight size={18} /></a></div>
+        <div className="relative mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-6 text-sm text-zinc-400"><a className="inline-flex items-center gap-2 transition hover:text-lime-200" href="mailto:omimozar@gmail.com"><Mail size={16} />omimozar@gmail.com</a><span className="inline-flex items-center gap-2"><MapPin size={16} />Pune, Maharashtra, India</span><a className="transition hover:text-lime-200" href="tel:+918668918283">+91 86689 18283</a></div>
       </div>
     </section>
   )
 }
-
-export default Contact

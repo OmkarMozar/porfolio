@@ -3,22 +3,35 @@ import { Inter } from 'next/font/google'
 import Header from './components/Header'
 import Footer from './components/Footer'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], display: 'swap' })
 
 export const metadata = {
-  title: 'Omkar Mozar - Portfolio',
-  description: 'Software Engineer | Cloud Enthusiast | Agile Practitioner',
-    generator: 'v0.app'
+  title: 'Omkar Mozar — Senior Staff Software Engineer | Agentic AI & Distributed Systems',
+  description: 'Omkar Mozar is a Senior Staff Software Engineer building production Agentic AI, distributed systems, and scalable SaaS. 9+ years of experience across Druva, Acquia, Avaya, and OnlineSales.AI.',
+  keywords: ['Omkar Mozar', 'Senior Staff Software Engineer', 'Agentic AI', 'Distributed Systems', 'System Design', 'Amazon Bedrock', 'MCP', 'Java', 'Python', 'Go', 'Pune'],
+  openGraph: {
+    title: 'Omkar Mozar — Senior Staff Software Engineer',
+    description: 'Building production AI agents, distributed systems, and scalable SaaS. 9+ years engineering for impact.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Omkar Mozar — Senior Staff Software Engineer',
+    description: 'Building production AI agents, distributed systems, and scalable SaaS.',
+  },
+  generator: 'v0.app',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport = {
+  themeColor: '#090b09',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-gray-900 text-gray-100`}>
+      <body className={`${inter.className} min-h-screen bg-[#090b09] text-zinc-100 antialiased`}>
         <Header />
         <main>{children}</main>
         <Footer />
