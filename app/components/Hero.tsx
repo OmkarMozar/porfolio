@@ -2,10 +2,10 @@
 
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Sparkles } from 'lucide-react'
 
-const highlights = [
-  { value: '9+', label: 'years building software' },
-  { value: '18×', label: 'faster execution' },
-  { value: '50%+', label: 'infra cost saved' },
+const focusAreas = [
+  'AI SRE and LLM-powered product workflows',
+  'Reusable agents and Model Context Protocol servers',
+  'Debugging automation and system bottleneck detection',
 ]
 
 export default function Hero() {
@@ -35,19 +35,13 @@ export default function Hero() {
             <span className="font-mono text-xs tracking-wide">JAVA · PYTHON · GO · AI</span>
           </div>
         </div>
-        <div className="relative">
-          <div className="rounded-[2rem] border border-white/10 bg-[#111310] p-6 shadow-2xl shadow-black/30 sm:p-8">
-            <div className="mb-10 flex items-center justify-between">
-              <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-lime-300/10 text-lime-300"><Sparkles size={19} /></span><div><p className="text-sm font-medium text-white">Engineering impact</p><p className="text-xs text-zinc-500">A few outcomes I’m proud of</p></div></div>
-              <span className="font-mono text-xs text-zinc-600">01 / 03</span>
-            </div>
-            <div className="space-y-7">
-              {highlights.map((item, index) => <div className="border-t border-white/10 pt-5" key={item.label}><div className="flex items-baseline justify-between gap-4"><span className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">{item.value}</span><span className="font-mono text-xs text-zinc-600">0{index + 1}</span></div><p className="mt-2 text-sm text-zinc-400">{item.label}</p></div>)}
-            </div>
-            <div className="mt-8 flex items-center gap-2 rounded-xl border border-lime-300/10 bg-lime-300/[0.05] px-4 py-3 text-sm text-lime-100"><span className="size-1.5 rounded-full bg-lime-300" /> Currently building AI systems at Druva</div>
-          </div>
-          <div className="absolute -bottom-5 -left-5 -z-10 h-32 w-32 rounded-full border border-lime-300/20" />
-        </div>
+        <aside aria-labelledby="current-focus-title" className="relative rounded-[2rem] border border-white/10 bg-[#111310] p-7 shadow-2xl shadow-black/20 sm:p-9">
+          <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-lime-300/10 text-lime-300"><Sparkles size={19} /></span><p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">Current focus / Druva</p></div>
+          <h2 id="current-focus-title" className="mt-8 text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl">Making AI useful in the real world.</h2>
+          <p className="mt-4 text-sm leading-6 text-zinc-400">Building practical AI capabilities for engineering teams—from product insights to automated investigation.</p>
+          <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">{focusAreas.map((area) => <li className="flex gap-3 py-4 text-sm leading-6 text-zinc-300" key={area}><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-lime-300" />{area}</li>)}</ul>
+          <div className="mt-6 flex flex-wrap gap-2">{['Amazon Bedrock', 'AWS Strands', 'MCP'].map((technology) => <span className="rounded-full border border-white/10 px-3 py-1.5 font-mono text-[11px] text-zinc-400" key={technology}>{technology}</span>)}</div>
+        </aside>
       </div>
       <div className="mx-auto mt-20 max-w-7xl border-t border-white/10 pt-6"><p className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-600">Building since 2017 <span className="px-2 text-lime-300">—</span> Druva · Acquia · Avaya · OnlineSales.AI</p></div>
     </section>
