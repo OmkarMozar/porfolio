@@ -5,6 +5,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import { ThemeProvider } from '@/components/theme-provider'
 import { siteUrl } from '@/lib/site'
+import { Analytics } from '@vercel/analytics/next'
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' })
 const description = 'Omkar Mozar is a Senior Staff Software Engineer in Pune, India, building distributed systems, production AI agents, scalable SaaS, and cloud data platforms.'
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main>{children}</main>
           <Footer />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )
