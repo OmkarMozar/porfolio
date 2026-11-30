@@ -1,81 +1,20 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { FaJava, FaPython, FaDatabase, FaAws, FaGoogle, FaMicrosoft, FaAngular } from 'react-icons/fa'
-import { SiSpring, SiHibernate, SiSnowflake, SiMongodb, SiRedis, SiDocker } from 'react-icons/si'
-
-const skills = [
-  { category: 'Programming Languages', items: [
-    { name: 'Java', icon: <FaJava /> },
-    { name: 'Python', icon: <FaPython /> },
-    { name: 'SQL', icon: <FaDatabase /> }
-  ]},
-  { category: 'Frameworks & Technologies', items: [
-    { name: 'Spring Boot', icon: <SiSpring /> },
-    { name: 'Hibernate', icon: <SiHibernate /> },
-    { name: 'AngularJS', icon: <FaAngular /> },
-    { name: 'REST', icon: null },
-    { name: 'Kafka', icon: null }
-  ]},
-  { category: 'Cloud & Infrastructure', items: [
-    { name: 'AWS', icon: <FaAws /> },
-    { name: 'GCP', icon: <FaGoogle /> },
-    { name: 'Azure', icon: <FaMicrosoft /> },
-    { name: 'Snowflake', icon: <SiSnowflake /> }
-  ]},
-  { category: 'Databases', items: [
-    { name: 'PostgreSQL', icon: <FaDatabase /> },
-    { name: 'MySQL', icon: <FaDatabase /> },
-    { name: 'MongoDB', icon: <SiMongodb /> },
-    { name: 'Redis', icon: <SiRedis /> }
-  ]},
-  { category: 'Tools & Practices', items: [
-    { name: 'Git', icon: null },
-    { name: 'Agile', icon: null },
-    { name: 'CI/CD', icon: null },
-    { name: 'Docker', icon: <SiDocker /> }
-  ]},
+const groups = [
+  { label: 'AI & agentic systems', description: 'From LLM features to tool-using agents', skills: ['Agentic AI', 'Generative AI', 'Amazon Bedrock', 'AWS Strands', 'MCP servers', 'AI agents', 'Prompt engineering'] },
+  { label: 'Architecture & backend', description: 'Systems built for scale and change', skills: ['Distributed systems', 'System design', 'Multi-tenant SaaS', 'Microservices', 'Concurrency control', 'Performance engineering', 'REST APIs'] },
+  { label: 'Languages & frameworks', description: 'Practical, language-agnostic engineering', skills: ['Java', 'Python', 'Go', 'Spring Boot', 'Hibernate'] },
+  { label: 'Data & platforms', description: 'Pipelines, storage, and cloud infrastructure', skills: ['Apache Kafka', 'Snowflake', 'Apache Oozie', 'AWS', 'GCP', 'Azure', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis'] },
+  { label: 'Delivery & developer tools', description: 'Reliable execution from commit to production', skills: ['Docker', 'Kubernetes', 'CI/CD', 'Jenkins', 'Maven', 'Git', 'Claude', 'GitHub Copilot', 'Cursor'] },
 ]
 
-const Skills = () => {
+export default function Skills() {
   return (
-    <section id="skills" className="py-12 bg-gray-800">
-      <div className="container mx-auto px-4">
-        <motion.h2
-          className="text-3xl md:text-4xl font-bold text-center mb-8 text-blue-400"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          Technical Skills
-        </motion.h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skills.map((skill, index) => (
-            <motion.div
-              key={skill.category}
-              className="bg-gray-700 rounded-lg shadow-md p-6"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <h3 className="text-xl font-semibold mb-4 text-blue-400">{skill.category}</h3>
-              <ul className="space-y-2">
-                {skill.items.map((item) => (
-                  <li key={item.name} className="flex items-center text-gray-300">
-                    {item.icon && <span className="mr-2 text-blue-400">{item.icon}</span>}
-                    {item.name}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+    <section id="skills" className="scroll-mt-24 border-y border-white/[0.07] bg-[#0e100e] px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 grid gap-5 md:grid-cols-[1fr_0.8fr] md:items-end"><div><p className="section-kicker">Toolkit / 02</p><h2 className="section-title">The right tools.<br />The right trade-offs.</h2></div><p className="max-w-lg text-base leading-7 text-zinc-400">A language-agnostic foundation across backend systems, cloud data platforms, and the emerging AI stack.</p></div>
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {groups.map((group, index) => <article className="bg-[#0e100e] p-6 sm:p-7" key={group.label}><div className="mb-8 flex items-start justify-between"><div><p className="text-sm font-semibold text-white">{group.label}</p><p className="mt-1 text-xs text-zinc-500">{group.description}</p></div><span className="font-mono text-xs text-lime-300/70">0{index + 1}</span></div><ul className="flex flex-wrap gap-2">{group.skills.map((skill) => <li key={skill} className="rounded-lg border border-white/[0.08] bg-white/[0.025] px-3 py-2 text-xs text-zinc-300">{skill}</li>)}</ul></article>)}
         </div>
       </div>
     </section>
   )
 }
-
-export default Skills
-

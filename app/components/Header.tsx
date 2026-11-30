@@ -1,87 +1,25 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
+import ThemeToggle from './ThemeToggle'
 
-const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+const links = [
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Expertise', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
+]
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen)
-  }
-
-  const menuItems = ['About', 'Skills', 'Experience', 'Achievements', 'Contact']
-
+export default function Header() {
   return (
-    <motion.header
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-gray-800 shadow-md' : 'bg-transparent'
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <Link href="/" className="text-2xl font-bold text-blue-400">
-          Omkar Mozar
-        </Link>
-        <nav className="hidden md:block">
-          <ul className="flex space-x-6">
-            {menuItems.map((item) => (
-              <li key={item}>
-                <Link
-                  href={`#${item.toLowerCase()}`}
-                  className="text-gray-300 hover:text-blue-400 transition-colors"
-                >
-                  {item}
-                </Link>
-              </li>
-            ))}
-          </ul>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#090b09]/85 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-6 py-4 sm:px-10 lg:px-16">
+        <Link href="#home" className="flex items-center gap-3" aria-label="Omkar Mozar, home"><span className="grid size-9 place-items-center rounded-xl bg-lime-300 font-mono text-sm font-bold text-zinc-950">OM</span><span className="whitespace-nowrap text-sm font-semibold tracking-wide text-white">OMKAR MOZAR</span></Link>
+        <nav aria-label="Main navigation" className="flex items-center gap-3 sm:gap-7">
+          {links.map((link) => <a className={`text-[11px] text-zinc-400 transition hover:text-lime-200 sm:text-sm ${link.label === 'Expertise' || link.label === 'Experience' ? 'max-[420px]:hidden' : ''}`} href={link.href} key={link.href}>{link.label}</a>)}
         </nav>
-        <button
-          className="md:hidden text-gray-300 hover:text-blue-400 transition-colors"
-          onClick={toggleMenu}
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <ThemeToggle />
       </div>
-      {isMenuOpen && (
-        <motion.nav
-          className="md:hidden bg-gray-800 shadow-md"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <ul className="py-4">
-            {menuItems.map((item) => (
-              <li key={item} className="px-4 py-2">
-                <Link
-                  href={`#${item.toLowerCase()}`}
-                  className="text-gray-300 hover:text-blue-400 transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </motion.nav>
-      )}
-    </motion.header>
+    </header>
   )
 }
-
-export default Header
-

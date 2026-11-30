@@ -2,20 +2,122 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@layer utilities {
+  .text-balance { text-wrap: balance; }
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+    --background: 120 4% 4%;
+    --foreground: 0 0% 98%;
+    --card: 120 4% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 120 4% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 82 85% 67%;
+    --primary-foreground: 120 4% 4%;
+    --secondary: 120 4% 11%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 120 4% 11%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 82 85% 67%;
+    --accent-foreground: 120 4% 4%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 120 4% 18%;
+    --input: 120 4% 18%;
+    --ring: 82 85% 67%;
+    --chart-1: 82 85% 67%;
+    --chart-2: 170 60% 45%;
+    --chart-3: 35 85% 60%;
+    --chart-4: 210 65% 55%;
+    --chart-5: 280 55% 60%;
+    --radius: 0.75rem;
+    --sidebar-background: 120 4% 7%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 82 85% 67%;
+    --sidebar-primary-foreground: 120 4% 4%;
+    --sidebar-accent: 120 4% 11%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 120 4% 18%;
+    --sidebar-ring: 82 85% 67%;
+  }
+  .light {
+    --background: 80 20% 97%;
+    --foreground: 80 10% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 80 10% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 80 10% 11%;
+    --primary: 82 70% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 80 12% 92%;
+    --secondary-foreground: 80 10% 11%;
+    --muted: 80 12% 92%;
+    --muted-foreground: 80 7% 38%;
+    --accent: 82 70% 42%;
+    --accent-foreground: 0 0% 100%;
+    --border: 80 10% 84%;
+    --input: 80 10% 84%;
+    --ring: 82 70% 42%;
+    --sidebar-background: 80 20% 97%;
+    --sidebar-foreground: 80 10% 11%;
+    --sidebar-primary: 82 70% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 80 12% 92%;
+    --sidebar-accent-foreground: 80 10% 11%;
+    --sidebar-border: 80 10% 84%;
+    --sidebar-ring: 82 70% 42%;
+  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground; }
+  ::selection { background: rgb(190 242 100 / 0.28); color: #fff; }
+}
+
+@layer components {
+  .section-kicker {
+    @apply mb-5 font-mono text-xs uppercase tracking-[0.24em] text-lime-300;
+  }
+  .section-title {
+    @apply text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+.hero-glow {
+  background: radial-gradient(circle, rgb(190 242 100 / 0.12) 0%, rgb(190 242 100 / 0.035) 36%, transparent 70%);
+}
+
+.light body { background: #f6f7f1; color: #1a1d16; }
+.light header { background: rgb(246 247 241 / 0.88); border-color: rgb(24 30 18 / 0.1); }
+.light [class*="bg-[#090b09]"],
+.light [class*="bg-[#0e100e]"] { background-color: #f6f7f1; }
+.light [class*="bg-[#111310]"] { background-color: #fff; }
+.light [class*="bg-white/"] { background-color: rgb(35 48 23 / 0.045); }
+.light [class*="border-white"] { border-color: rgb(24 30 18 / 0.12); }
+.light [class~="text-white"],
+.light [class~="text-zinc-100"] { color: #1a1d16; }
+.light [class~="text-zinc-300"] { color: #34392f; }
+.light [class~="text-zinc-400"] { color: #555c4e; }
+.light [class~="text-zinc-500"] { color: #626a58; }
+.light [class~="text-zinc-600"] { color: #626a58; }
+.light [class~="text-lime-100"],
+.light [class~="text-lime-200"],
+.light [class~="text-lime-300"] { color: #52751a; }
+.light [class~="text-lime-300/70"] { color: #52751a; }
+.light .section-title { color: #1a1d16; }
+.light .section-kicker { color: #52751a; }
+.light #contact [class*="bg-[#111410]"] { background-color: #111410; }
+.light #contact .section-kicker { color: #bef264; }
+.light #contact h2 { color: #fff; }
+.light #contact [class~="text-zinc-400"] { color: #d4d4d8; }
+.dark [class~="text-zinc-500"],
+.dark [class~="text-zinc-600"] { color: #a1a1aa; }
+.light .hero-glow { background: radial-gradient(circle, rgb(190 242 100 / 0.23) 0%, rgb(190 242 100 / 0.07) 36%, transparent 70%); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

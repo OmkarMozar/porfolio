@@ -1,29 +1,9 @@
-import { FaLinkedin, FaGithub, FaTwitter } from 'react-icons/fa'
-import { FaStackOverflow } from 'react-icons/fa'
+import { Github, Linkedin } from 'lucide-react'
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-8">
-      <div className="container mx-auto px-4 text-center">
-        <p>&copy; {new Date().getFullYear()} Omkar Mozar. All rights reserved.</p>
-        <div className="mt-4 flex justify-center space-x-4">
-          <a href="https://www.linkedin.com/in/omkar-mozar" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">
-            <FaLinkedin size={24} />
-          </a>
-          <a href="https://github.com/OmkarMozar" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">
-            <FaGithub size={24} />
-          </a>
-          <a href="https://x.com/GenAiEnthu29" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">
-            <FaTwitter size={24} />
-          </a>
-          <a href="https://stackoverflow.com/users/5250644/omkar-mozar" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">
-            <FaStackOverflow size={24} />
-          </a>
-        </div>
-      </div>
+    <footer className="border-t border-white/[0.07] px-6 py-7 sm:px-10 lg:px-16">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Omkar Mozar. Built with care in Pune.</p><div className="flex items-center gap-5"><a className="transition hover:text-lime-200" href="https://www.linkedin.com/in/omkar-mozar" target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin size={17} /></a><a className="transition hover:text-lime-200" href="https://github.com/OmkarMozar" target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={17} /></a><a className="transition hover:text-lime-200" href="#home">Back to top ↑</a></div></div>
     </footer>
   )
 }
-
-export default Footer
-
