@@ -97,17 +97,24 @@
 .light [class*="bg-[#111310]"] { background-color: #fff; }
 .light [class*="bg-white/"] { background-color: rgb(35 48 23 / 0.045); }
 .light [class*="border-white"] { border-color: rgb(24 30 18 / 0.12); }
-.light [class*="text-white"],
-.light [class*="text-zinc-100"] { color: #1a1d16; }
-.light [class*="text-zinc-300"] { color: #34392f; }
-.light [class*="text-zinc-400"] { color: #555c4e; }
-.light [class*="text-zinc-500"] { color: #69705f; }
-.light [class*="text-zinc-600"] { color: #737a69; }
-.light [class*="text-lime-100"],
-.light [class*="text-lime-200"],
-.light [class*="text-lime-300"] { color: #52751a; }
-.dark [class*="text-zinc-500"],
-.dark [class*="text-zinc-600"] { color: #a1a1aa; }
+.light [class~="text-white"],
+.light [class~="text-zinc-100"] { color: #1a1d16; }
+.light [class~="text-zinc-300"] { color: #34392f; }
+.light [class~="text-zinc-400"] { color: #555c4e; }
+.light [class~="text-zinc-500"] { color: #626a58; }
+.light [class~="text-zinc-600"] { color: #626a58; }
+.light [class~="text-lime-100"],
+.light [class~="text-lime-200"],
+.light [class~="text-lime-300"] { color: #52751a; }
+.light [class~="text-lime-300/70"] { color: #52751a; }
+.light .section-title { color: #1a1d16; }
+.light .section-kicker { color: #52751a; }
+.light #contact [class*="bg-[#111410]"] { background-color: #111410; }
+.light #contact .section-kicker { color: #bef264; }
+.light #contact h2 { color: #fff; }
+.light #contact [class~="text-zinc-400"] { color: #d4d4d8; }
+.dark [class~="text-zinc-500"],
+.dark [class~="text-zinc-600"] { color: #a1a1aa; }
 .light .hero-glow { background: radial-gradient(circle, rgb(190 242 100 / 0.23) 0%, rgb(190 242 100 / 0.07) 36%, transparent 70%); }
 
 @media (prefers-reduced-motion: reduce) {
