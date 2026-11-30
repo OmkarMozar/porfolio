@@ -32,7 +32,7 @@ export default function Hero() {
             <a aria-label="LinkedIn profile" className="transition hover:text-lime-300" href="https://www.linkedin.com/in/omkar-mozar" target="_blank" rel="noreferrer"><Linkedin size={20} /></a>
             <a aria-label="GitHub profile" className="transition hover:text-lime-300" href="https://github.com/OmkarMozar" target="_blank" rel="noreferrer"><Github size={20} /></a>
             <span className="h-5 w-px bg-white/15" />
-            <span className="font-mono text-xs tracking-wide">JAVA · PYTHON · GO · AI</span>
+            <span className="font-mono text-xs font-bold tracking-wide text-white">JAVA · PYTHON · GO · AI</span>
           </div>
         </div>
         <aside aria-labelledby="current-focus-title" className="relative rounded-[2rem] border border-white/10 bg-[#111310] p-7 shadow-2xl shadow-black/20 sm:p-9">
@@ -43,7 +43,7 @@ export default function Hero() {
           <div className="mt-6 flex flex-wrap gap-2">{['Amazon Bedrock', 'AWS Strands', 'MCP'].map((technology) => <span className="rounded-full border border-white/10 px-3 py-1.5 font-mono text-[11px] text-zinc-400" key={technology}>{technology}</span>)}</div>
         </aside>
       </div>
-      <div className="mx-auto mt-20 max-w-7xl border-t border-white/10 pt-6"><p className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-600">Building since 2017 <span className="px-2 text-lime-300">—</span> Druva · Acquia · Avaya · OnlineSales.AI</p></div>
+      <div className="mx-auto mt-20 max-w-7xl border-t border-white/10 pt-6"><p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-white">Building since 2017 <span className="px-2 text-lime-300">—</span> Druva · Acquia · Avaya · OnlineSales.AI</p></div>
     </section>
   )
 }
