@@ -5,7 +5,7 @@ import { SiSnowflake } from 'react-icons/si'
 
 const About = () => {
   return (
-    <section id="about" className="py-12 bg-gray-800">
+    <section id="about" className="py-16 bg-gray-800">
       <div className="container mx-auto px-4">
         <motion.h2
           className="text-3xl md:text-4xl font-bold text-center mb-8 text-blue-400"
@@ -24,7 +24,7 @@ const About = () => {
           viewport={{ once: true }}
         >
           <p className="mb-4">
-            I&apos;m a highly skilled software engineer with expertise in designing and optimizing scalable systems. 
+            I'm a highly skilled software engineer with expertise in designing and optimizing scalable systems. 
             Proficient in Java, Python, Snowflake, and cloud platforms like AWS and GCP, I have consistently 
             delivered impactful solutions that enhance performance and efficiency.
           </p>
@@ -55,4 +55,3 @@ const About = () => {
 }
 
 export default About
-

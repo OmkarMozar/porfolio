@@ -1,5 +1,4 @@
 import { FaLinkedin, FaGithub, FaTwitter } from 'react-icons/fa'
-import { FaStackOverflow } from 'react-icons/fa'
 
 const Footer = () => {
   return (
@@ -16,9 +15,6 @@ const Footer = () => {
           <a href="https://x.com/GenAiEnthu29" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">
             <FaTwitter size={24} />
           </a>
-          <a href="https://stackoverflow.com/users/5250644/omkar-mozar" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">
-            <FaStackOverflow size={24} />
-          </a>
         </div>
       </div>
     </footer>
@@ -26,4 +22,3 @@ const Footer = () => {
 }
 
 export default Footer
-

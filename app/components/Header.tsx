@@ -3,11 +3,9 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,12 +14,6 @@ const Header = () => {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen)
-  }
-
-  const menuItems = ['About', 'Skills', 'Experience', 'Achievements', 'Contact']
 
   return (
     <motion.header
@@ -36,9 +28,9 @@ const Header = () => {
         <Link href="/" className="text-2xl font-bold text-blue-400">
           Omkar Mozar
         </Link>
-        <nav className="hidden md:block">
+        <nav>
           <ul className="flex space-x-6">
-            {menuItems.map((item) => (
+            {['About', 'Skills', 'Experience', 'Achievements', 'Contact'].map((item) => (
               <li key={item}>
                 <Link
                   href={`#${item.toLowerCase()}`}
@@ -50,38 +42,9 @@ const Header = () => {
             ))}
           </ul>
         </nav>
-        <button
-          className="md:hidden text-gray-300 hover:text-blue-400 transition-colors"
-          onClick={toggleMenu}
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
       </div>
-      {isMenuOpen && (
-        <motion.nav
-          className="md:hidden bg-gray-800 shadow-md"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <ul className="py-4">
-            {menuItems.map((item) => (
-              <li key={item} className="px-4 py-2">
-                <Link
-                  href={`#${item.toLowerCase()}`}
-                  className="text-gray-300 hover:text-blue-400 transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </motion.nav>
-      )}
     </motion.header>
   )
 }
 
 export default Header
-

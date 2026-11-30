@@ -1,11 +1,11 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { FaLinkedin, FaGithub, FaTwitter, FaFileAlt, FaStackOverflow } from 'react-icons/fa'
+import { FaLinkedin, FaGithub, FaTwitter, FaFileAlt } from 'react-icons/fa'
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-12 bg-gray-800">
+    <section id="contact" className="py-16 bg-gray-800">
       <div className="container mx-auto px-4">
         <motion.h2
           className="text-3xl md:text-4xl font-bold text-center mb-8 text-blue-400"
@@ -61,20 +61,12 @@ const Contact = () => {
               <FaTwitter size={24} />
             </a>
             <a
-              href="https://drive.google.com/file/d/1kjJXUjQ3s2Q0BWKJc_TmqUxaesUlQ8MG/view?usp=sharing"
+              href="https://drive.google.com/file/d/1vqEzUvbVzHqWvKpzYgmPeyo0djyW8TIF/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors"
             >
               <FaFileAlt size={24} />
-            </a>
-            <a
-              href="https://stackoverflow.com/users/5250644/omkar-mozar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors"
-            >
-              <FaStackOverflow size={24} />
             </a>
           </div>
         </motion.div>
@@ -84,4 +76,3 @@ const Contact = () => {
 }
 
 export default Contact
-

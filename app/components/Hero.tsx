@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { FaLinkedin, FaGithub, FaTwitter, FaFileAlt, FaStackOverflow } from 'react-icons/fa'
+import { FaLinkedin, FaGithub, FaTwitter, FaFileAlt } from 'react-icons/fa'
 
 const Hero = () => {
   return (
@@ -30,10 +30,7 @@ const Hero = () => {
             <a href="https://x.com/GenAiEnthu29" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors">
               <FaTwitter size={24} />
             </a>
-            <a href="https://stackoverflow.com/users/5250644/omkar-mozar" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors">
-              <FaStackOverflow size={24} />
-            </a>
-            <a href="https://drive.google.com/file/d/1kjJXUjQ3s2Q0BWKJc_TmqUxaesUlQ8MG/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors">
+            <a href="https://drive.google.com/file/d/1vqEzUvbVzHqWvKpzYgmPeyo0djyW8TIF/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors">
               <FaFileAlt size={24} />
             </a>
           </div>
@@ -45,11 +42,10 @@ const Hero = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <Image
-            src="/profile.jpg"
+            src="/placeholder.svg"
             alt="Omkar Mozar"
             width={400}
             height={400}
-            priority
             className="rounded-full shadow-lg"
           />
         </motion.div>
@@ -59,4 +55,3 @@ const Hero = () => {
 }
 
 export default Hero
-

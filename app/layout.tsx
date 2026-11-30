@@ -8,6 +8,7 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata = {
   title: 'Omkar Mozar - Portfolio',
   description: 'Software Engineer | Cloud Enthusiast | Agile Practitioner',
+    generator: 'v0.app'
 }
 
 export default function RootLayout({
@@ -25,4 +26,3 @@ export default function RootLayout({
     </html>
   )
 }
-
